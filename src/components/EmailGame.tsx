@@ -232,6 +232,9 @@ export function EmailGame({ onBack }: EmailGameProps) {
             <span className="stat-chip">Points: {score}</span>
             <span className="stat-chip">Found: {currentFound.length} / {currentIndicators.length}</span>
             {bestScore != null && <span className="stat-chip">Best: {bestScore}</span>}
+            <button type="button" className="secondary-button" onClick={onBack}>
+              Home
+            </button>
           </div>
         </div>
 

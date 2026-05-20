@@ -140,7 +140,7 @@ export function PersonaGame({ onBack }: PersonaGameProps) {
           <div className="game-stats">
             <span className="stat-chip">Switches left: {2 - switchesUsed}</span>
             <button type="button" className="secondary-button" onClick={onBack}>
-              Exit game
+              Home
             </button>
           </div>
         </div>
