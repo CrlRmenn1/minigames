@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { personaIds, personas, randomPersonaId, shuffle, type GameZone, type PersonaId } from '../data'
 
 interface PersonaGameProps {
+  legacyMode: boolean
   onBack: () => void
 }
 
-export function PersonaGame({ onBack }: PersonaGameProps) {
+export function PersonaGame({ legacyMode, onBack }: PersonaGameProps) {
   const [stage, setStage] = useState<'intro' | 'persuade' | 'final'>('intro')
   const [selectedPersona, setSelectedPersona] = useState<PersonaId | null>(null)
   const [zones, setZones] = useState<Record<PersonaId, GameZone> | null>(null)
@@ -61,6 +62,11 @@ export function PersonaGame({ onBack }: PersonaGameProps) {
     return (
       <main className="app-shell">
         <section className="hero-panel">
+          {legacyMode && (
+            <div className="legacy-banner" role="status">
+              Legacy mode is on for older Safari devices.
+            </div>
+          )}
           <div className="game-toolbar-simple">
             <div>
               <p className="eyebrow">Security Training Simulation</p>
@@ -218,6 +224,11 @@ export function PersonaGame({ onBack }: PersonaGameProps) {
     return (
       <main className="app-shell">
         <section className="final-panel">
+          {legacyMode && (
+            <div className="legacy-banner" role="status">
+              Legacy mode is on for older Safari devices.
+            </div>
+          )}
           <div className={`result-header ${gameResult}`}>
             <p className="result-emoji">{gameResult === 'win' ? '🎉' : '⚠️'}</p>
             <h1>{gameResult === 'win' ? 'You identified the real deal!' : 'Social engineer got you!'}</h1>

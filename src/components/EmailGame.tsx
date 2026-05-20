@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { emailScenarios, shuffle, type EmailPart, type EmailScenario } from '../data'
 
 interface EmailGameProps {
+  legacyMode: boolean
   onBack: () => void
 }
 
@@ -14,7 +15,7 @@ interface RoundSummary {
   attackCorrect: boolean | null
 }
 
-export function EmailGame({ onBack }: EmailGameProps) {
+export function EmailGame({ legacyMode, onBack }: EmailGameProps) {
   const [stage, setStage] = useState<'intro' | 'hunt' | 'final'>('intro')
   const [deck, setDeck] = useState<EmailScenario[]>([])
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -200,6 +201,11 @@ export function EmailGame({ onBack }: EmailGameProps) {
     return (
       <main className="app-shell">
         <section className="hero-panel email-intro-panel">
+          {legacyMode && (
+            <div className="legacy-banner" role="status">
+              Legacy mode is on for older Safari devices.
+            </div>
+          )}
           <div className="game-toolbar-simple">
             <div>
               <p className="eyebrow">Email Threat Training</p>
@@ -222,6 +228,11 @@ export function EmailGame({ onBack }: EmailGameProps) {
   if (stage === 'hunt' && currentScenario) {
     return (
       <main className="app-shell email-shell">
+        {legacyMode && (
+          <div className="legacy-banner" role="status">
+            Legacy mode is on for older Safari devices.
+          </div>
+        )}
         <div className="game-toolbar email-toolbar">
           <div>
             <p className="eyebrow">Inbox</p>
@@ -338,6 +349,11 @@ export function EmailGame({ onBack }: EmailGameProps) {
     return (
       <main className="app-shell">
         <section className="final-panel email-final-panel">
+          {legacyMode && (
+            <div className="legacy-banner" role="status">
+              Legacy mode is on for older Safari devices.
+            </div>
+          )}
           <div className="result-header win">
             <p className="result-emoji">📧</p>
             <h1>Inbox complete</h1>

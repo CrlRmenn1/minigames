@@ -12,6 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-height: 100vh;
   min-height: 100svh;
 }
 
@@ -1371,6 +1372,82 @@ h1 {
   padding: 10px 12px;
   font-size: 13px;
   font-weight: 700;
+}
+
+.legacy-banner {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.legacy-mode .hero-panel,
+.legacy-mode .rules-panel,
+.legacy-mode .persona-card,
+.legacy-mode .dialogue-item,
+.legacy-mode .red-flag-card,
+.legacy-mode .mode-card,
+.legacy-mode .metric-card,
+.legacy-mode .result-header,
+.legacy-mode .legit-reveal,
+.legacy-mode .red-flags-panel,
+.legacy-mode .your-choices,
+.legacy-mode .email-shell .mail-card,
+.legacy-mode .email-shell .gmail-card,
+.legacy-mode .zone,
+.legacy-mode .attack-option,
+.legacy-mode .mail-target,
+.legacy-mode .email-summary-item {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.legacy-mode .persona-card:hover,
+.legacy-mode .persona-card.expanded:hover,
+.legacy-mode .persona-card:hover .avatar,
+.legacy-mode .zone:hover,
+.legacy-mode .dialogue-item:hover,
+.legacy-mode .legit-card:hover,
+.legacy-mode .red-flag-card:hover,
+.legacy-mode .choice-list li:hover,
+.legacy-mode .cta-button:hover:not(:disabled),
+.legacy-mode .secondary-button:hover,
+.legacy-mode .cta-button.small:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.legacy-mode .hero-metrics,
+.legacy-mode .persona-metrics,
+.legacy-mode .attack-options,
+.legacy-mode .mode-grid,
+.legacy-mode .result-banner-grid,
+.legacy-mode .result-details,
+.legacy-mode .zones-container,
+.legacy-mode .email-final-panel .email-results-grid {
+  grid-template-columns: 1fr;
+}
+
+.legacy-mode .game-toolbar,
+.legacy-mode .game-toolbar-simple,
+.legacy-mode .mail-footer,
+.legacy-mode .gmail-topbar,
+.legacy-mode .result-details,
+.legacy-mode .action-row {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.legacy-mode .legacy-banner {
+  margin-bottom: 8px;
+}
+
+.legacy-mode .app-shell {
+  gap: 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {

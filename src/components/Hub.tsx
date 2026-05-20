@@ -1,12 +1,18 @@
 interface HubProps {
+  legacyMode: boolean
   onPlayPersona: () => void
   onPlayEmail: () => void
 }
 
-export function Hub({ onPlayPersona, onPlayEmail }: HubProps) {
+export function Hub({ legacyMode, onPlayPersona, onPlayEmail }: HubProps) {
   return (
     <main className="app-shell hub-shell">
       <section className="hero-panel">
+        {legacyMode && (
+          <div className="legacy-banner" role="status">
+            Legacy mode is on for older Safari devices.
+          </div>
+        )}
         <div className="hero-content">
           <p className="eyebrow">Cybersecurity Booth Games</p>
           <h1>Pick a mini-game</h1>
